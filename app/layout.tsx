@@ -78,7 +78,7 @@ const structuredData = {
       url: siteUrl,
       jobTitle: "Full Stack Developer",
       sameAs: [
-        "https://github.com/JadhavAnsh",
+        "https://github.com/theanshjadhav",
         "https://linkedin.com/in/anshjadhav",
       ],
     },
