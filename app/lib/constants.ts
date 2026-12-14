@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
       "A centralized platform for secure document storage, automated verification workflows, and digital signatures.",
     tech: ["Next.js", "TypeScript", "Python", "FastAPI"],
     liveUrl: "#", // TODO: Replace with actual URL
-    githubUrl: "https://github.com/JadhavAnsh/formata",
+    githubUrl: "https://github.com/theanshjadhav/Formata",
   },
   {
     title: "PR-Forge",
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
       "A Rust CLI tool that generates standardized GitHub PR summaries in markdown format based on branch comparisons.",
     tech: ["Rust"],
     liveUrl: "#", // TODO: Replace with actual URL
-    githubUrl: "https://github.com/JadhavAnsh/pr-forge",
+    githubUrl: "https://github.com/theanshjadhav/pr-forge",
   },
 ];
 
@@ -180,7 +180,7 @@ export interface SocialLink {
 export const SOCIALS: SocialLink[] = [
   {
     icon: Github,
-    href: "https://github.com/JadhavAnsh",
+    href: "https://github.com/theanshjadhav",
     label: "GitHub",
   },
   {
