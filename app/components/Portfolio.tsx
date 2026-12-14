@@ -154,7 +154,7 @@ export default function Portfolio() {
             </div>
             <a
               className="text-link"
-              href="https://github.com/JadhavAnsh"
+              href="https://github.com/theanshjadhav"
               target="_blank"
               rel="noreferrer"
             >

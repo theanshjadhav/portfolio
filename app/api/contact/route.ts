@@ -77,7 +77,7 @@ export async function POST(request: Request) {
             Thanks for reaching out! I've received your message regarding <strong>"${subject}"</strong> and will get back to you within 24-48 hours.
           </p>
           <p style="color: #555; line-height: 1.6;">
-            In the meantime, feel free to check out my <a href="https://github.com/JadhavAnsh" style="color: #7c3aed;">GitHub</a> for my latest work.
+            In the meantime, feel free to check out my <a href="https://github.com/theanshjadhav" style="color: #7c3aed;">GitHub</a> for my latest work.
           </p>
           <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
             <p style="color: #333; font-weight: bold; margin: 0;">Ansh Jadhav</p>
