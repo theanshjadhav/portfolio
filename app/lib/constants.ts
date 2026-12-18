@@ -1,11 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Code2,
-  Gauge,
+  Workflow,
   Github,
   Linkedin,
   Mail,
-  Palette,
+  Bot,
   Smartphone
 } from "lucide-react";
 
@@ -32,28 +32,24 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
+    icon: Bot,
+    title: "AI agents & search",
+    description: "I connect language models to email, calendars and other data so they can answer questions and schedule reminders.",
+  },
+  {
+    icon: Workflow,
+    title: "Workflow automation",
+    description: "I use n8n and webhooks to automate tasks such as publishing articles and routing deployments.",
+  },
+  {
     icon: Code2,
-    title: "Full-Stack Development",
-    description:
-      "From frontend interactions to backend APIs, I build complete web solutions. Modern stacks, scalable architecture, and production-ready code.",
+    title: "Full-stack development",
+    description: "I build React and Next.js interfaces backed by REST APIs in NestJS or FastAPI.",
   },
   {
     icon: Smartphone,
-    title: "App Development",
-    description:
-      "Cross-platform apps with React Native, Flutter, Electron, and Tauri. Native-feel experiences, smooth animations, and optimized performance across all platforms.",
-  },
-  {
-    icon: Palette,
-    title: "UI/UX & Frontend",
-    description:
-      "Design is more than looks — it's about clarity and connection. Clean, responsive interfaces that feel intuitive across all devices.",
-  },
-  {
-    icon: Gauge,
-    title: "Performance & Optimization",
-    description:
-      "Building for scale, speed, and stability. I design systems that power insights and apply core CS principles to deliver fast, reliable apps.",
+    title: "Mobile development",
+    description: "I build Flutter apps and connect them to third-party APIs and backend services.",
   },
 ];
 
@@ -62,14 +58,43 @@ export interface Project {
   title: string;
   subtitle: string;
   category: string;
-  year: string;
+  year?: string;
   description: string;
   tech: string[];
-  liveUrl: string;
-  githubUrl: string;
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    title: "PersonalAPI",
+    subtitle: "AI",
+    category: "MegaHack 6.0",
+    description: "I built a system that retrieves emails and calendar events to answer questions about my schedule. An AI agent sends reminders before meetings.",
+    tech: ["RAG", "AI agents", "Calendar"],
+  },
+  {
+    title: "AI Blog Automation Pipeline",
+    subtitle: "AI",
+    category: "Publishing",
+    description: "I built an 11-node workflow that takes an article URL, extracts the text, rewrites it with Gemini, generates images and publishes the post to WordPress.",
+    tech: ["n8n", "Gemini API", "WordPress REST API"],
+    githubUrl: "https://github.com/theanshjadhav/wordpress-automation",
+  },
+  {
+    title: "Self-Hosted AI Agents",
+    subtitle: "AI",
+    category: "Cloud infrastructure",
+    description: "I deployed Hermes Agent and OpenClaw on AWS, Google Cloud and Azure, and managed the deployments with Coolify and Dokploy.",
+    tech: ["Hermes Agent", "OpenClaw", "Coolify", "Dokploy"],
+  },
+  {
+    title: "CI/CD Automation Agent",
+    subtitle: "AI",
+    category: "Edith AI Buildathon",
+    description: "I connected GitHub webhooks to an n8n workflow that uses a language model to classify commits, flag risky changes and route deployments.",
+    tech: ["GitHub webhooks", "n8n", "LLMs"],
+  },
   {
     title: "Offbeat Pravasi",
     subtitle: "Mobile App",
@@ -87,7 +112,7 @@ export const PROJECTS: Project[] = [
     category: "Development",
     year: "2025",
     description:
-      "A decentralized social platform with crypto transactions via text and built-in Web3 wallets.",
+      "I built a Web3 social platform for MegaHack 5.0 with wallet-based identity and crypto transactions via text.",
     tech: ["Flutter", "Dart", "Firebase", "Appwrite"],
     liveUrl: "#", // TODO: Replace with actual URL
     githubUrl: "https://github.com/const-nishant/syncora_application",
@@ -98,7 +123,7 @@ export const PROJECTS: Project[] = [
     category: "Development",
     year: "2026",
     description:
-      "A centralized platform for secure document storage, automated verification workflows, and digital signatures.",
+      "I built a document storage and verification platform. Each approval changes the document’s state, routes it to the next reviewer and updates its status in real time.",
     tech: ["Next.js", "TypeScript", "Python", "FastAPI"],
     liveUrl: "#", // TODO: Replace with actual URL
     githubUrl: "https://github.com/theanshjadhav/Formata",
@@ -124,49 +149,20 @@ export interface SkillCategory {
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Languages & Tools",
-    skills: [
-      "TypeScript",
-      "JavaScript",
-      "Python",
-      "SQL",
-      "C++",
-      "Java",
-      "Dart",
-      "Git",
-      "Docker",
-      "Postman",
-      "Firebase",
-    ],
+    title: "Languages",
+    skills: ["TypeScript", "JavaScript", "Python", "Dart", "Rust"],
   },
   {
-    title: "Frameworks & Libraries",
-    skills: [
-      "React",
-      "Next.js",
-      "React Native",
-      "Flutter",
-      "Node.js",
-      "Express.js",
-      "NestJS",
-      "TailwindCSS",
-      "Framer Motion",
-      "Flask",
-    ],
+    title: "Frameworks & data",
+    skills: ["React", "Next.js", "NestJS", "FastAPI", "Flutter", "MongoDB", "PostgreSQL"],
   },
   {
-    title: "Core Concepts",
-    skills: [
-      "DSA",
-      "System Design",
-      "OOP",
-      "DBMS",
-      "REST APIs",
-      "WebSockets",
-      "CI/CD",
-      "Responsive Design",
-      "UI/UX Principles",
-    ],
+    title: "AI & automation",
+    skills: ["Gemini API", "Claude API", "OpenAI API", "RAG", "n8n", "Webhooks", "Brevo"],
+  },
+  {
+    title: "Cloud & deployment",
+    skills: ["AWS", "Google Cloud", "Azure", "Docker", "Coolify", "Dokploy"],
   },
 ];
 
@@ -202,9 +198,9 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { value: "10+", label: "Projects Built" },
-  { value: "5+", label: "Technologies" },
-  { value: "2+", label: "Years Coding" },
+  { value: "1st", label: "VNPS 2026" },
+  { value: "2nd", label: "TCS Day 2026" },
+  { value: "Finalist", label: "Techblitz 2025" },
 ];
 
 /* ─── Marquee ─── */
@@ -220,7 +216,7 @@ export const MARQUEE_WORDS = [
 export const PERSONAL = {
   name: "Ansh Jadhav",
   initials: "AJ",
-  role: "Full Stack Developer",
+  role: "AI Full-Stack Developer",
   tagline:
-    "Full Stack Developer crafting beautiful, scalable web experiences with modern technologies.",
+    "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
 } as const;

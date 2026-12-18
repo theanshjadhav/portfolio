@@ -13,12 +13,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  title: "Ansh Jadhav — Full Stack Developer",
+  title: "Ansh Jadhav — AI Full-Stack Developer",
   description:
-    "Portfolio of Ansh Jadhav. Full-stack developer crafting beautiful, scalable web applications with modern technologies.",
+    "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
   keywords: [
-    "Full Stack Developer",
-    "Web Developer",
+    "AI Full-Stack Developer",
+    "AI agents",
+    "n8n",
+    "RAG",
     "React",
     "Next.js",
     "Portfolio",
@@ -28,9 +30,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Ansh Jadhav", url: getSiteUrl() }],
   creator: "Ansh Jadhav",
   openGraph: {
-    title: "Ansh Jadhav — Full Stack Developer",
+    title: "Ansh Jadhav — AI Full-Stack Developer",
     description:
-      "Full-stack developer crafting beautiful, scalable web applications.",
+      "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
     type: "website",
     url: getSiteUrl(),
     siteName: "Ansh Jadhav",
@@ -38,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ansh Jadhav — Full Stack Developer",
+    title: "Ansh Jadhav — AI Full-Stack Developer",
     description:
-      "Full-stack developer crafting beautiful, scalable web applications.",
+      "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
   },
   other: {
     "theme-color": "#ffffff",
@@ -57,7 +59,7 @@ const structuredData = {
       url: siteUrl,
       name: "Ansh Jadhav",
       description:
-        "Portfolio of Ansh Jadhav. Full-stack developer crafting beautiful, scalable web applications.",
+        "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
       inLanguage: "en",
     },
     {
@@ -65,7 +67,7 @@ const structuredData = {
       "@id": `${siteUrl}/#person`,
       name: "Ansh Jadhav",
       url: siteUrl,
-      jobTitle: "Full Stack Developer",
+      jobTitle: "AI Full-Stack Developer",
       sameAs: [
         "https://github.com/theanshjadhav",
         "https://linkedin.com/in/anshjadhav",

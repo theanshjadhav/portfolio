@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { BrandMark } from "./lib/brand-mark";
 
-export const alt = "Ansh Jadhav — Full Stack Developer";
+export const alt = "Ansh Jadhav — AI Full-Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
             color: "#64748b",
           }}
         >
-          Full Stack Developer
+          AI Full-Stack Developer
         </div>
       </div>
     ),

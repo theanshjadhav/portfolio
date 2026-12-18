@@ -3,6 +3,10 @@ import { useState } from "react";
 import {
   Asterisk,
   ArrowDown,
+  CalendarSearch,
+  Cloud,
+  GitBranch,
+  Newspaper,
   ArrowUpRight,
   Code2,
   FileCheck2,
@@ -25,8 +29,17 @@ import {
 import StudioArt from "./StudioArt";
 import Contact from "./Contact";
 
-const navigation = ["Projects", "Services", "Skills", "About"];
-const icons = [Mountain, Layers, FileCheck2, Terminal];
+const navigation = ["Projects", "Experience", "Services", "Skills", "About"];
+const artwork = [
+  { icon: CalendarSearch, label: "PersonalAPI", detail: "EMAIL + CALENDAR" },
+  { icon: Newspaper, label: "Blog pipeline", detail: "URL → ARTICLE → WORDPRESS" },
+  { icon: Cloud, label: "AI agents", detail: "AWS / GCP / AZURE" },
+  { icon: GitBranch, label: "CI/CD agent", detail: "COMMIT → REVIEW → DEPLOY" },
+  { icon: Mountain, label: "offbeat pravasi", detail: "EXPLORE / DISCOVER / WANDER" },
+  { icon: Layers, label: "syncora", detail: "CONNECT · SHARE · TRANSACT" },
+  { icon: FileCheck2, label: "formata", detail: "STORE → VERIFY → SIGN" },
+  { icon: Terminal, label: "pr-forge", detail: "git diff → clear context" },
+];
 export default function Portfolio() {
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
@@ -99,13 +112,12 @@ export default function Portfolio() {
               Hi, I’m Ansh Jadhav
             </div>
             <h1>
-              Full-stack
+              AI Full-Stack
               <br />
               <span>Developer.</span>
             </h1>
             <p className="hero-description">
-              I build websites and mobile apps, from the interfaces
-              people use to the APIs that power them.
+              I build AI agents and full-stack apps that answer questions from your inbox, publish articles and flag risky deployments.
             </p>
             <div className="hero-actions">
               <a className="button" href="#projects">
@@ -163,14 +175,14 @@ export default function Portfolio() {
             role="group"
             aria-label="Filter projects"
           >
-            {["All projects", "Web App", "Mobile App", "CLI Tool"].map(
+            {["All projects", "AI", "Web App", "Mobile App", "CLI Tool"].map(
               (item) => (
                 <button
                   key={item}
                   aria-pressed={filter === item}
                   onClick={() => setFilter(item)}
                 >
-                  {item === "All projects"
+                  {item === "All projects" || item === "AI"
                     ? item
                     : item === "Web App"
                       ? "Web"
@@ -185,57 +197,37 @@ export default function Portfolio() {
             {PROJECTS.map((p, i) => {
               if (filter !== "All projects" && filter !== p.subtitle)
                 return null;
-              const Icon = icons[i];
+              const { icon: Icon, label, detail } = artwork[i];
+              const Art = p.githubUrl ? "a" : "div";
               return (
                 <article className="work-card" key={p.title}>
-                  <a
-                    className={`project-art art-${i}`}
-                    href={p.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Explore ${p.title} source on GitHub`}
+                  <Art
+                    className={`project-art art-${i % 4}`}
+                    {...(p.githubUrl ? {
+                      href: p.githubUrl,
+                      target: "_blank",
+                      rel: "noreferrer",
+                      "aria-label": `Explore ${p.title} source on GitHub`,
+                    } : { "aria-hidden": true })}
                   >
                     <span className="art-category">{p.subtitle}</span>
-                    <ArrowUpRight className="art-external" size={18} />
+                    {p.githubUrl && <ArrowUpRight className="art-external" size={18} />}
                     <div className="project-symbol">
                       <Icon size={38} strokeWidth={1.35} />
-                      <span>
-                        {
-                          ["offbeat pravasi", "syncora", "formata", "pr-forge"][
-                            i
-                          ]
-                        }
-                        <small>
-                          {
-                            [
-                              "Take the road less travelled.",
-                              "A more connected world.",
-                              "Documents. Simplified.",
-                              "$ forge something better",
-                            ][i]
-                          }
-                        </small>
-                      </span>
+                      <span>{label}<small>{p.category}</small></span>
                     </div>
-                    <span className="art-detail" aria-hidden="true">
-                      {
-                        [
-                          "EXPLORE / DISCOVER / WANDER",
-                          "CONNECT · SHARE · TRANSACT",
-                          "STORE → VERIFY → SIGN",
-                          "git diff → clear context",
-                        ][i]
-                      }
-                    </span>
-                  </a>
+                    <span className="art-detail">{detail}</span>
+                  </Art>
                   <div className="work-content">
                     <div className="work-title">
                       <h3>
-                        <a href={p.githubUrl} target="_blank" rel="noreferrer">
-                          {p.title}
-                        </a>
+                        {p.githubUrl ? (
+                          <a href={p.githubUrl} target="_blank" rel="noreferrer">
+                            {p.title}
+                          </a>
+                        ) : p.title}
                       </h3>
-                      <span>{p.year}</span>
+                      {p.year && <span>{p.year}</span>}
                     </div>
                     <p>{p.description}</p>
                     <div className="tech-list">
@@ -249,10 +241,34 @@ export default function Portfolio() {
             })}
           </div>
         </section>
+        <section id="experience" className="section section-bordered">
+          <span className="eyebrow">02 / Experience</span>
+          <h2>Internships<span>.</span></h2>
+          <article className="placement">
+            <div>
+              <h3>Surfboard Ventures</h3>
+              <p>Mumbai · Jun 2025 – Oct 2026</p>
+            </div>
+            <div>
+              <h3>Full Stack Web Development Intern</h3>
+              <p>I built web apps with Next.js, NestJS and MongoDB, integrated REST APIs and set up deployment pipelines to reduce manual release work.</p>
+            </div>
+          </article>
+          <article className="placement">
+            <div>
+              <h3>EDBA Academy</h3>
+              <p>Virar · Jun – Jul 2024</p>
+            </div>
+            <div>
+              <h3>Mobile App Development Intern</h3>
+              <p>I connected Flutter and Dart features to third-party APIs and backend services.</p>
+            </div>
+          </article>
+        </section>
         <section id="services" className="section section-bordered">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">02 / Services</span>
+              <span className="eyebrow">03 / Services</span>
               <h2>
                 What I can help with<span>.</span>
               </h2>
@@ -273,7 +289,7 @@ export default function Portfolio() {
         <section id="skills" className="section section-bordered">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">03 / Skills</span>
+              <span className="eyebrow">04 / Skills</span>
               <h2>
                 My everyday toolkit<span>.</span>
               </h2>
@@ -295,34 +311,25 @@ export default function Portfolio() {
         </section>
         <section id="about" className="section section-bordered about-section">
           <div>
-            <span className="eyebrow">04 / About</span>
+            <span className="eyebrow">05 / About</span>
             <h2>
-              Curious by nature.
-              <br />
-              Developer by choice<span>.</span>
+              Education &amp; awards<span>.</span>
             </h2>
-            <div className="about-signature">
-              Ansh Jadhav <ArrowUpRight size={22} />
-            </div>
-            <span className="about-role">
-              Full-stack developer · Computer Engineering student
-            </span>
+            <h3 className="about-signature">B.E. in Computer Engineering</h3>
+            <p className="about-role">
+              Vidyavardini’s College of Engineering and Technology (VCET)
+              <br />Third year · Expected 2028
+            </p>
+            <h3 className="about-signature">Diploma in Computer Engineering</h3>
+            <p className="about-role">
+              VIVA College of Diploma Engineering and Technology
+              <br />2022–2025
+            </p>
           </div>
           <div className="about-copy">
-            <p>
-              I’m Ansh, a full-stack developer and Computer Engineering student.
-              I enjoy making complex ideas feel simple through thoughtful
-              interfaces and reliable software.
-            </p>
-            <p>
-              My work spans responsive websites, cross-platform mobile apps, and
-              backend systems. I care about how things look, how they work, and
-              the small details that make them feel right.
-            </p>
-            <p>
-              Outside of projects, you’ll find me exploring new frameworks,
-              contributing to open source, and learning by building.
-            </p>
+            <p>At the VNPS 2026 National Project Showcase, our team won first prize for an AI tool that checks nutrition labels against Open Food Facts. It explains ingredients and tailors summaries to each person’s age and BMI.</p>
+            <p>We took second place at the TCS Day Hackathon 2026 with a tool that screens internship emails and PDFs for mismatched sender domains and payment requests.</p>
+            <p>I was a finalist in the Techblitz 2025 UI Design Challenge. At Codeverse 3.0, I built an ML tool that detects duplicates and structural errors in datasets.</p>
             <dl className="stats">
               {STATS.map((s) => (
                 <div key={s.label}>
