@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import {
+  Asterisk,
   ArrowDown,
   ArrowUpRight,
   Code2,
@@ -21,6 +22,7 @@ import {
   SOCIALS,
   STATS,
 } from "../lib/constants";
+import StudioArt from "./StudioArt";
 import Contact from "./Contact";
 
 const navigation = ["Projects", "Services", "Skills", "About"];
@@ -93,23 +95,17 @@ export default function Portfolio() {
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-inner">
             <div className="intro-line">
-              <span className="avatar">
-                AJ
-                <span />
-              </span>
-              <span>
-                Hi, I’m Ansh Jadhav <span className="wave" aria-hidden="true">✳︎</span>
-              </span>
+              <Asterisk className="wave" size={28} strokeWidth={3} aria-hidden="true" />
+              Hi, I’m Ansh Jadhav
             </div>
             <h1>
-              Thoughtful interfaces.
+              Full-stack
               <br />
-              <span>Powerful software.</span>
+              <span>Developer.</span>
             </h1>
             <p className="hero-description">
-              A full-stack developer turning ideas into web and mobile
-              <br className="desktop-break" /> experiences. Built with care,
-              from the first pixel to the last API.
+              I build websites and mobile apps, from the interfaces
+              people use to the APIs that power them.
             </p>
             <div className="hero-actions">
               <a className="button" href="#projects">
@@ -132,8 +128,9 @@ export default function Portfolio() {
                 </a>
               ))}
               <span className="social-divider" />
-              <span>Let’s build something useful.</span>
+              <span>Find me online</span>
             </div>
+            <StudioArt />
             <div className="hero-bottom">
               <span>
                 <i className="status-dot" /> Open to opportunities
@@ -147,7 +144,7 @@ export default function Portfolio() {
         <section id="projects" className="section">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">A few things I’ve built</span>
+              <span className="eyebrow">01 / Projects</span>
               <h2>
                 Selected work<span>.</span>
               </h2>
@@ -255,7 +252,7 @@ export default function Portfolio() {
         <section id="services" className="section section-bordered">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">From idea to implementation</span>
+              <span className="eyebrow">02 / Services</span>
               <h2>
                 What I can help with<span>.</span>
               </h2>
@@ -276,7 +273,7 @@ export default function Portfolio() {
         <section id="skills" className="section section-bordered">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">The tools behind the work</span>
+              <span className="eyebrow">03 / Skills</span>
               <h2>
                 My everyday toolkit<span>.</span>
               </h2>
@@ -298,7 +295,7 @@ export default function Portfolio() {
         </section>
         <section id="about" className="section section-bordered about-section">
           <div>
-            <span className="eyebrow">A little about me</span>
+            <span className="eyebrow">04 / About</span>
             <h2>
               Curious by nature.
               <br />

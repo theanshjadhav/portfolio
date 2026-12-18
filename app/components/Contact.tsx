@@ -99,7 +99,6 @@ export default function Contact() {
                     ? err.message
                     : "Failed to send message.",
                 );
-                setTimeout(() => setError(""), 4000);
               }
             }}
             style={{ display: "flex", flexDirection: "column", gap: "18px" }}
@@ -240,9 +239,10 @@ export default function Contact() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
-                className="text-red-500 text-sm text-center"
+                role="alert" className="text-center"
               >
-                {error}
+                {error}{" "}
+                <a className="underline" href="mailto:contact@anshjadhav.in">Email me directly</a>
               </motion.p>
             )}
           </form>

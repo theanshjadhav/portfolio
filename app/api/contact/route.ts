@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
   try {
     const { name, email, subject, message, _gotcha } = await request.json();
@@ -24,6 +22,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: "The contact form is temporarily unavailable." },
+        { status: 503 },
+      );
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const contactEmail = process.env.CONTACT_EMAIL || "contact@anshjadhav.in";
 
     // 1. Admin Email (Notification to you)

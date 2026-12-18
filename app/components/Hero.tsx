@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { PERSONAL } from "../lib/constants";
 
@@ -64,11 +63,7 @@ const ctaVariants = {
 };
 
 export default function Hero() {
-  const [animateHero, setAnimateHero] = useState(false);
-
-  useEffect(() => {
-    setAnimateHero(true);
-  }, []);
+  const animateHero = !useReducedMotion();
 
   return (
     <section
