@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ansh Jadhav — Full Stack Developer",
+    name: "Ansh Jadhav — AI Full-Stack Developer",
     short_name: "Ansh Jadhav",
     description:
-      "Portfolio of Ansh Jadhav. Full-stack developer crafting beautiful, scalable web applications.",
+      "Ansh Jadhav builds AI agents, automates deployments and develops full-stack applications with Next.js, NestJS and Python.",
     start_url: "/",
     scope: "/",
     id: "/",
