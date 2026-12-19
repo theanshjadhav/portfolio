@@ -9,7 +9,6 @@ import {
   Newspaper,
   ArrowUpRight,
   Code2,
-  FileCheck2,
   Layers,
   Mail,
   Menu,
@@ -26,23 +25,26 @@ import {
   SOCIALS,
   STATS,
 } from "../lib/constants";
+import { motion, useReducedMotion } from "framer-motion";
+import FormataDemo from "./FormataDemo";
 import ProjectScreen from "./ProjectScreen";
 import StudioArt from "./StudioArt";
 import Contact from "./Contact";
 
 const navigation = ["Projects", "Experience", "Services", "Skills", "About"];
-const artwork = [
-  { icon: CalendarSearch, label: "PersonalAPI", steps: ["Inbox searched", "Meeting found", "Reminder set"] },
-  { icon: Newspaper, label: "Blog pipeline", steps: ["Article imported", "Image generated", "Post published"] },
-  { icon: Cloud, label: "AI agents", steps: ["Server ready", "Agent deployed", "Health check passed"] },
-  { icon: GitBranch, label: "CI/CD agent", steps: ["Push received", "Risk detected", "Review requested"] },
-  { icon: Mountain, label: "Offbeat Pravasi", steps: ["Trail discovered", "Story saved", "Devices synced"] },
-  { icon: Layers, label: "Syncora", steps: ["Wallet connected", "Identity verified", "Transfer sent"] },
-  { icon: FileCheck2, label: "Formata", steps: ["Document stored", "Reviewer assigned", "Approval recorded"] },
-  { icon: Terminal, label: "PR-Forge", steps: ["Branches compared", "Diff parsed", "Summary ready"] },
-];
+const artwork: Record<string, Omit<React.ComponentProps<typeof ProjectScreen>, "cat">> = {
+  "PersonalAPI": { icon: CalendarSearch, label: "PersonalAPI", steps: ["Inbox searched", "Meeting found", "Reminder set"] },
+  "AI Blog Automation Pipeline": { icon: Newspaper, label: "Blog pipeline", steps: ["Article imported", "Image generated", "Post published"] },
+  "Self-Hosted AI Agents": { icon: Cloud, label: "AI agents", steps: ["Server ready", "Agent deployed", "Health check passed"] },
+  "CI/CD Automation Agent": { icon: GitBranch, label: "CI/CD agent", steps: ["Push received", "Risk detected", "Review requested"] },
+  "Offbeat Pravasi": { icon: Mountain, label: "Offbeat Pravasi", steps: ["Trail discovered", "Story saved", "Devices synced"] },
+  "Syncora Application": { icon: Layers, label: "Syncora", steps: ["Wallet connected", "Identity verified", "Transfer sent"] },
+  "PR-Forge": { icon: Terminal, label: "PR-Forge", steps: ["Branches compared", "Diff parsed", "Summary ready"] },
+};
+const featured = PROJECTS.find((project) => project.title === "Formata");
 
 export default function Portfolio() {
+  const reduced = useReducedMotion();
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("All projects");
@@ -184,6 +186,13 @@ export default function Portfolio() {
                   aria-pressed={filter === item}
                   onClick={() => setFilter(item)}
                 >
+                  {filter === item && (
+                    <motion.span
+                      className="filter-highlight"
+                      layoutId="selected-project-filter"
+                      transition={{ duration: reduced ? 0 : 0.25, ease: "easeOut" }}
+                    />
+                  )}
                   {item === "All projects" || item === "AI"
                     ? item
                     : item === "Web App"
@@ -196,7 +205,11 @@ export default function Portfolio() {
             )}
           </div>
           <div className="projects-grid">
+            {featured && (filter === "All projects" || filter === featured.subtitle) && (
+              <FormataDemo project={featured} />
+            )}
             {PROJECTS.map((p, i) => {
+              if (p === featured) return null;
               if (filter !== "All projects" && filter !== p.subtitle)
                 return null;
               const Art = p.githubUrl ? "a" : "div";
@@ -213,7 +226,9 @@ export default function Portfolio() {
                   >
                     <span className="art-category">{p.subtitle}</span>
                     {p.githubUrl && <ArrowUpRight className="art-external" size={18} />}
-                    <ProjectScreen {...artwork[i]} cat={i % 2 === 1} />
+                    {artwork[p.title] && (
+                      <ProjectScreen {...artwork[p.title]} cat={i % 2 === 1} />
+                    )}
                     <span className="art-detail">{p.category}</span>
                   </Art>
                   <div className="work-content">
