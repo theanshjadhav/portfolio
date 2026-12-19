@@ -27,10 +27,6 @@
    <rect x="134" y="121" width="171" height="138" rx="21" fill="#3857ff" stroke="none"/>
    <rect x="134" y="121" width="171" height="138" rx="21" fill="url(#scan)" stroke="none"/>
    <path d="M146 151q0-16 15-17" stroke="#9babff" fill="none"/>
-   <g stroke="#fffbee" fill="none">
-    <path d="M194 168v21m49-21v21" stroke-width="12"/>
-    <path d="M187 210q32 36 64 0" stroke-width="7"/>
-   </g>
    <path d="M224 301h77" stroke-width="9"/>
    <circle cx="136" cy="301" r="7" fill="#86e69c"/>
    <path d="M157 295v12m8-12v12m8-12v12" stroke-width="3"/>
