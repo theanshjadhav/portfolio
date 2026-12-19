@@ -416,40 +416,12 @@ h2 span {
   right: 18px;
   opacity: 0.7;
 }
-.project-symbol {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  transform: rotate(-4deg);
-  transition: transform 0.3s;
-}
-.project-art:hover .project-symbol {
-  transform: rotate(0);
-}
-.project-symbol > span {
-  font-size: 29px;
-  font-family: var(--font-space-grotesk), sans-serif;
-  letter-spacing: -1.2px;
-  font-weight: 500;
-}
-.project-symbol small {
-  display: block;
-  font-family: var(--font-sans), sans-serif;
-  letter-spacing: 0;
-  font-size: 10px;
-  font-weight: 400;
-  margin-top: 5px;
-  opacity: 0.75;
-}
 .art-detail {
   position: absolute;
-  bottom: 23px;
+  bottom: 10px;
   font-size: 8px;
   letter-spacing: 2px;
   opacity: 0.65;
-}
-.art-3 .project-symbol {
-  transform: none;
 }
 .work-content {
   padding: 23px;
@@ -663,7 +635,8 @@ h2 span {
   aspect-ratio: 500 / 460;
 }
 .studio-art {
-  height: 100%;
+  width: 100%;
+  display: block;
   background: url(/studio.svg) center / contain no-repeat;
 }
 .hero-actions .button:first-child,
@@ -763,15 +736,6 @@ h2 span {
   }
   .project-art {
     height: 200px;
-  }
-  .project-symbol {
-    gap: 8px;
-  }
-  .project-symbol > span {
-    font-size: 23px;
-  }
-  .project-symbol > svg {
-    width: 29px;
   }
   .work-content {
     padding: 18px;
@@ -879,12 +843,6 @@ h2 span {
   .project-art {
     height: 224px;
   }
-  .project-symbol > span {
-    font-size: 29px;
-  }
-  .project-symbol > svg {
-    width: 36px;
-  }
   .work-content p {
     min-height: 0;
   }
@@ -959,4 +917,143 @@ h2 span {
 @media (max-width: 760px) {
   .placement { grid-template-columns: 1fr; gap: 12px; }
   h1 { font-size: 13vw; }
+}
+
+/* The monitor and its switch are one keyboard and touch target. */
+.studio {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 24px;
+}
+.switch-screen {
+  display: inline-flex;
+  position: absolute;
+  bottom: -4%;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font: 500 12px var(--font-space-grotesk);
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 24px;
+  box-shadow: 0 2px var(--ink);
+}
+.studio:is(:hover, :focus-visible) .switch-screen {
+  background: var(--ink);
+  color: var(--bg);
+}
+.studio:active .switch-screen { bottom: -4.5%; }
+@media (max-width: 760px) {
+  .studio { display: block; margin-bottom: 40px; }
+}
+
+.app-window {
+  width: min(60%, 250px);
+  border-radius: 12px;
+  color: #191925;
+  background: #fffbee;
+  border: 2px solid;
+  box-shadow: 4px 5px #191925;
+  position: relative;
+  transform: rotate(-3deg);
+}
+.art-1 .app-window, .art-3 .app-window { transform: rotate(3deg); }
+.window-bar, .window-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.window-bar {
+  font: 700 14px var(--font-space-grotesk);
+  background: #ffda72;
+  padding: 8px 12px;
+  border-bottom: 2px solid;
+  border-radius: 10px 10px 0 0;
+}
+.art-1 .window-bar { background: #ff9975; }
+.art-2 .window-bar { background: #a4b7ff; }
+.art-3 .window-bar { background: #a6f5ce; }
+.window-lights {
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -10px 0, -20px 0;
+}
+.window-body {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+.window-step { font: 11px ui-monospace, monospace; }
+.window-step svg { color: #207157; }
+.companion {
+  position: absolute;
+  right: -28%;
+  bottom: -12%;
+  width: 40%;
+  transform: rotate(12deg);
+}
+@media (max-width: 760px) {
+  .app-window { width: 68%; }
+  .window-bar { font-size: 12px; }
+  .window-step { font-size: 10px; gap: 5px; }
+  .window-lights { box-shadow: -10px 0; }
+  .companion { width: 34%; right: -20%; }
+  .art-category { top: 8px; left: 10px; padding: 2px 5px; }
+  .art-external { top: 10px; right: 10px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen-swap, .eyes { transform-box: fill-box; transform-origin: center; }
+  .eyes { animation: blink 4.2s infinite; }
+  .screen-swap { animation: power-on .38s ease-out; }
+  .hero h1, .hero-description, .hero-actions {
+    animation: rise .65s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  .hero-description { animation-delay: .08s; }
+  .hero-actions { animation-delay: .16s; }
+  .studio { animation: arrive .7s cubic-bezier(.2,.85,.25,1.2) backwards; }
+  .app-window, .companion { transition: transform .35s cubic-bezier(.2,.85,.25,1.35); }
+  .work-card:is(:hover, :focus-within) .app-window { transform: scale(1.035); }
+  .work-card:is(:hover, :focus-within) .companion { transform: rotate(-8deg) translateY(-14%); }
+  .work-card:is(:hover, :focus-within) .window-step { animation: load-step .36s backwards; }
+  .window-step:nth-child(2) { animation-delay: .08s !important; }
+  .window-step:nth-child(3) { animation-delay: .16s !important; }
+
+  @supports (animation-timeline: view()) {
+    .work-card, .section-heading, .placement, .service, .skill-group, .about-section > div {
+      animation: scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes scroll-in {
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes blink {
+  0%, 92%, 97%, 100% { transform: scaleY(1); }
+  94%, 95% { transform: scaleY(.06); }
+}
+@keyframes power-on {
+  from { transform: scale(0, .02); }
+  35% { transform: scale(1, .04); }
+  70% { transform: scale(1, 1.08); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: rotate(6deg) scale(.86); }
+}
+@keyframes load-step {
+  from { opacity: .2; transform: translateX(-6px); }
 }
