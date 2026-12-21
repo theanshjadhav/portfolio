@@ -1,0 +1,115 @@
+.desk {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.objects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 15%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+  padding: 25px 20px 0;
+}
+
+.objects button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font: 600 clamp(.8rem, 1.4vw, 1rem)/1.25 var(--font-space-grotesk);
+}
+
+.objects button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.objects svg {
+  width: min(86%, 180px);
+  height: auto;
+}
+
+.objects span {
+  width: 100%;
+  padding: 18px 6px;
+  border-top: 2px solid var(--ink);
+  box-shadow: inset 0 4px var(--line);
+  background: var(--bg);
+}
+
+.objects button[aria-pressed="true"] span {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: inset 0 4px #1919252e;
+}
+
+.objects button:first-child span { border-bottom-left-radius: 8px; }
+.objects button:last-child span { border-bottom-right-radius: 8px; }
+
+.prop, .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.inventory {
+  display: grid;
+  align-items: center;
+  padding: 20px;
+}
+
+.inventory ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inventory li {
+  background: var(--bg);
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prop { transition: transform .32s cubic-bezier(.2,.8,.24,1.35); }
+  .objects button:is(:hover,:focus-visible,[aria-pressed="true"]) .prop {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+  .objects button:is(:hover,:focus-visible) .eyes {
+    animation: blink .5s;
+  }
+  .inventory ul { animation: pop .28s ease-out; }
+}
+
+@keyframes blink {
+  50% { transform: scaleY(.1); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(5px); }
+}
+
+@media (max-width: 700px) {
+  .objects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 8px 0;
+    row-gap: 16px;
+  }
+  .objects button { font-size: clamp(.72rem, 3.2vw, .89rem); }
+  .objects span {
+    padding: 5px;
+    min-height: 48px;
+    display: grid;
+    place-items: center;
+  }
+  .objects svg { max-width: 135px; }
+  .objects button:nth-child(odd) span { border-bottom-left-radius: 8px; }
+  .objects button:nth-child(even) span { border-bottom-right-radius: 8px; }
+  .inventory { padding: 15px 8px; }
+  .inventory ul { gap: 6px; }
+  .inventory li { padding: 6px 9px; font-size: 12px; }
+}

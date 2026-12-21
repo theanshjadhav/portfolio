@@ -1,0 +1,145 @@
+.inbox { --sky: #8bc9ff; --paper: #c1e9da; --sun: #fff2ae; }
+.press { --sky: #ff97aa; --paper: #ffdac6; --sun: #fff1cc; }
+.cloud { --sky: #a699ff; --paper: #d9d5ff; --sun: #fff6ff; }
+.build { --sky: #23273c; --paper: #c2d2ff; --sun: #ffad7b; }
+.trail { --sky: #ffd091; --paper: #ffebaf; --sun: #fff6d2; }
+.wallet { --sky: #5391fa; --paper: #c1e6ff; --sun: #b8ffdd; }
+.shell { --sky: #1d2c32; --paper: #a6d9c4; --sun: #adffcd; }
+
+.card :global(.work-title) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.card :global(.work-title) a:hover { color: var(--accent); }
+.card :global(.work-content) p { font-size: 13px; min-height: 0; }
+.card :global(.tech-list) span { font-size: 11px; }
+
+.stage {
+  display: grid;
+  place-items: center;
+  color: #191925;
+  background: radial-gradient(#19192524 1px,transparent 1px) 0 0/14px 14px, var(--paper);
+  padding: 27px 12px;
+}
+.monitor {
+  width: min(100%, 292px);
+  padding: 10px 10px 0;
+  background: #fff9e9;
+  border: 2px solid;
+  border-radius: 18px;
+  box-shadow: 4px 4px #d4c7ae, 6px 6px 0 1px #191925;
+}
+.screen {
+  border: 2px solid;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sky);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 136px;
+  box-shadow: inset 0 4px 0 #19192526;
+}
+.channel, .counter {
+  font: bold 10px monospace;
+  position: absolute;
+  top: 11px;
+}
+.channel { left: 10px; }
+.counter { right: 10px; }
+.build .channel, .build .counter, .shell .channel, .shell .counter { color: white; }
+.caption {
+  font: bold 11px monospace;
+  position: absolute;
+  bottom: 9px;
+  padding: 4px 8px;
+  color: #fff;
+  background: #191925;
+  border-radius: 4px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 14px;
+  border: 2px solid;
+  background: var(--sun);
+  border-radius: 50%;
+  box-shadow: 2px 3px;
+}
+.landscape { position: absolute; inset: 0; z-index: -1; }
+.inbox .landscape, .cloud .landscape {
+  background: radial-gradient(circle at 22% 90%, #fff 0 18%, transparent 18.5%),
+              radial-gradient(circle at 0% 85%, #fff 0 23%, transparent 23.5%),
+              radial-gradient(circle at 92% 95%, #fff 0 27%, transparent 27.5%),
+              radial-gradient(circle at 66% 110%, #fff 0 22%, transparent 22.5%);
+}
+.cloud .landscape { transform: scaleX(-1); }
+.press .landscape {
+  background: repeating-conic-gradient(from 15deg at 50% 60%, #fff9e950 0deg 12deg, transparent 12deg 24deg);
+}
+.build .landscape, .shell .landscape {
+  background: linear-gradient(#adffcd88 1px, transparent 1px) 0 0/100% 16px,
+              linear-gradient(90deg,#adffcd88 1px, transparent 1px) 0 0/18px 100%;
+  transform: perspective(80px) rotateX(45deg) scale(1.6);
+  top: 62%;
+}
+.build .landscape { filter: hue-rotate(180deg); }
+.trail .landscape {
+  background: #438a74;
+  clip-path: polygon(0 65%, 20% 29%, 50% 85%, 78% 21%, 100% 61%, 100% 100%, 0 100%);
+}
+.trail .landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #27515e;
+  clip-path: polygon(0 65%,30% 86%,65% 41%,100% 82%,100% 100%,0 100%);
+}
+.wallet .landscape {
+  background: repeating-radial-gradient(circle, transparent 0 13px,#ffffff80 14px 15px);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 1px 7px;
+}
+.speaker {
+  height: 12px;
+  width: 55px;
+  background: repeating-linear-gradient(90deg,#191925 0 2px,transparent 2px 6px);
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ff966c;
+  font: 700 12px var(--font-space-grotesk);
+  width: 106px;
+  height: 32px;
+  border: 1.5px solid;
+  border-radius: 9px;
+  box-shadow: 0 2px;
+}
+.controls button:hover { background: #ffda72; }
+.controls button:active { transform: translateY(2px); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .icon { animation: pop .32s cubic-bezier(.17,.85,.3,1.4); }
+  @keyframes pop {
+    from { transform: translateY(28px) rotate(-18deg) scale(.6); opacity: 0; }
+  }
+}
+@media (min-width: 761px) {
+  .shell { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+}
+@media (max-width: 760px) {
+  .showcase :global(.projects-grid) { grid-template-columns: 1fr; }
+  .stage { padding-block: 18px 22px; }
+  .card :global(.work-content) p { line-height: 1.6; }
+  .card :global(.tech-list) { margin-top: 12px; }
+}
