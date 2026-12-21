@@ -1,0 +1,63 @@
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640/570;
+  user-select: none;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.switcher {
+  position: absolute;
+  z-index: 1;
+  left: 22%;
+  top: 23%;
+  width: 48%;
+  height: 38%;
+  border-radius: 12%;
+  transform: skewY(8.8deg);
+}
+
+.switcher:focus-visible {
+  outline: 4px dashed #ffbb52;
+}
+
+.switcher:hover + svg .face {
+  filter: drop-shadow(0 0 9px #87fcff);
+}
+
+.face {
+  filter: drop-shadow(0 0 5px #87fcff);
+}
+
+.key { cursor: pointer; }
+.key:hover rect:nth-child(2) { fill: #ffdc6b; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .blink, .boot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .blink { animation: blink 5s infinite; }
+  .boot { animation: boot .32s ease-out; }
+  .pressed { animation: press .24s ease-out; }
+}
+
+@keyframes blink {
+  0%, 86%, 93%, 100% { transform: scaleY(1); }
+  89%, 90% { transform: scaleY(.08); }
+}
+
+@keyframes boot {
+  0% { transform: scale(0, .03); }
+  40% { transform: scale(1, .03); }
+  80% { transform: scale(1, 1.1); }
+}
+
+@keyframes press {
+  25%, 55% { transform: translate(4px, 5px); }
+}

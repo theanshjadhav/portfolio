@@ -18,7 +18,7 @@ Illustrated windows keep dark ink on cream in both themes. Use mustard for title
 
 ## Layout
 
-Center sections within 1044px. Use 25px between project cards and 76px vertical section padding on desktop. Feature one interactive project across both columns. Stack its description above the demo below 801px. Keep the source link separate from demo controls.
+Center sections within 1140px. Use 25px between project cards and 76px vertical section padding on desktop. Feature one interactive project across both columns. Stack its description above the demo below 801px. Keep the source link separate from demo controls.
 
 ## Motion and accessibility
 
